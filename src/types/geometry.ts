@@ -1,3 +1,4 @@
+import type { SnapSettings } from './editor'
 import type { Annotation } from './annotation'
 
 export interface Point {
@@ -37,6 +38,7 @@ export type Shape = {
     vertices: Point[]
     properties: ShapeProperties[Type]
     annotations: Annotation[]
+    snapping?: SnapSettings
   }
 }[ShapeType]
 

@@ -15,5 +15,6 @@ export type Annotation = {
     type: Type
     value: AnnotationValueByType[Type]
     targetId: string
+    fontScale?: number
   }
 }[AnnotationType]

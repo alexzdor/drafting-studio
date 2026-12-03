@@ -98,6 +98,7 @@ export function buildShape(
 }
 
 export function rebuildShape(shape: Shape, vertices: Point[], radius?: number) {
-  return buildShape(shape.type, vertices, shape.id, shape.annotations,
+  const rebuilt = buildShape(shape.type, vertices, shape.id, shape.annotations,
     shape.type === 'circle' ? radius ?? shape.properties.radius : undefined)
+  return rebuilt && shape.snapping ? { ...rebuilt, snapping: shape.snapping } : rebuilt
 }

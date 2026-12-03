@@ -9,3 +9,5 @@ export type EditorAction =
   | { type: 'SET_DIALOG'; dialog: DialogId }
   | { type: 'SET_SCALE'; scale: number }
   | { type: 'ADD_SHAPE' | 'UPDATE_SHAPE'; shape: Shape; updatedAt: string }
+  | { type: 'COMMIT'; project: Project; ids?: string[] }
+  | { type: 'UNDO' | 'REDO' }

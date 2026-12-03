@@ -35,6 +35,7 @@ export interface EditorState {
   selection: Selection
   history: Project[]
   historyIndex: number
+  future: Project[]
   dialog: DialogId
   dirty: boolean
 }

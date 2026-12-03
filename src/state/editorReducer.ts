@@ -3,7 +3,7 @@ import {
   DEFAULT_SCALE,
   DEFAULT_SNAP_DISTANCE,
   PROJECT_VERSION,
-  MAX_SHAPES,
+  MAX_SHAPES, MAX_HISTORY,
 } from '../config/constants'
 import { clampScale } from '../rendering/viewport/viewport'
 import type { EditorState } from '../types/editor'
@@ -43,6 +43,7 @@ export function createEditorState(project: Project): EditorState {
     selection: { elementIds: [], groupIds: [] },
     history: [],
     historyIndex: -1,
+    future: [],
     dialog: null,
     dirty: false,
   }
@@ -64,18 +65,22 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
       const index = elements.findIndex(element => element.id === action.shape.id)
       const adding = action.type === 'ADD_SHAPE'
       if (adding ? index !== -1 || elements.length >= MAX_SHAPES : index === -1) return state
-      return {
-        ...state,
-        tool: adding ? 'select' : state.tool,
-        selection: adding ? { elementIds: [action.shape.id], groupIds: [] } : state.selection,
-        dirty: true,
-        project: {
-          ...state.project,
-          updatedAt: action.updatedAt,
-          elements: adding ? [...elements, action.shape] : elements.map((element, position) =>
-            position === index ? action.shape : element),
-        },
-      }
+      const project = { ...state.project, updatedAt: action.updatedAt,
+        elements: adding ? [...elements, action.shape] : elements.map((e, i) => i === index ? action.shape : e) }
+      return { ...commit(state, project, adding ? [action.shape.id] : undefined), tool: adding ? 'select' : state.tool }
+    }
+    case 'COMMIT':
+      return commit(state, action.project, action.ids)
+    case 'UNDO':
+    case 'REDO': {
+      const undo = action.type === 'UNDO'
+      const stack = undo ? state.history : state.future
+      if (!stack.length) return state
+      const project = stack[stack.length - 1]
+      const history = undo ? state.history.slice(0,-1) : [...state.history,state.project]
+      const future = undo ? [...state.future,state.project] : state.future.slice(0,-1)
+      return { ...state, project, history, historyIndex: history.length-1, future, dirty: true,
+        selection: { elementIds: [], groupIds: [] }, tool: 'select' }
     }
     case 'SET_SCALE': {
       if (!Number.isFinite(action.scale)) return state
@@ -84,4 +89,11 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
       return { ...state, project: { ...state.project, settings: { ...state.project.settings, scale } } }
     }
   }
+}
+
+function commit(state: EditorState, project: Project, ids = state.selection.elementIds): EditorState {
+  const history = [...state.history,state.project].slice(-MAX_HISTORY)
+  return { ...state, project, history, historyIndex: history.length-1, future: [], dirty: true,
+    selection: { elementIds: ids.filter(id => project.elements.some(s => s.id === id)),
+      groupIds: project.groups.filter(g => g.elementIds.every(id => ids.includes(id))).map(g => g.id) } }
 }
