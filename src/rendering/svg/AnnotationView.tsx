@@ -2,8 +2,11 @@ import { anchorIndex, anchorKind, angleRays } from '../../annotations/annotation
 import { sides } from '../../geometry/snap'
 import type { Shape } from '../../types/geometry'
 import type { Annotation } from '../../types/annotation'
+import type { AnnotationText } from './annotationText'
 
-export function AnnotationView({ s, a, unit }: { s: Shape; a: Annotation; unit: number }) {
+export function AnnotationView({ s, a, unit, text }: {
+  s: Shape; a: Annotation; unit: number; text?: AnnotationText
+}) {
   const i = anchorIndex(s, a),
     kind = anchorKind(a)
   const edge = sides(s)[i],
@@ -13,18 +16,17 @@ export function AnnotationView({ s, a, unit }: { s: Shape; a: Annotation; unit: 
     kind === 'side' && edge ? { x: (edge[0].x + edge[1].x) / 2, y: (edge[0].y + edge[1].y) / 2 } : v
   const size = 1 / unit
   if (a.type === 'label' || a.type === 'length' || a.type === 'angle') {
-    const text = a.type === 'label' ? a.value : a.value.toFixed(2) + (a.type === 'angle' ? '°' : '')
-    const offset = a.type === 'label' ? -6 : 16
+    if (!text) return null
     return (
       <text
-        transform={`translate(${p.x} ${p.y}) scale(${size} ${-size})`}
-        x={5}
-        y={offset}
+        transform={`translate(${text.position.x} ${text.position.y}) scale(${size} ${-size})`}
+        textAnchor="middle"
+        dominantBaseline="central"
         fill="currentColor"
         fontFamily="sans-serif"
-        fontSize={14 * (a.fontScale ?? 1)}
+        fontSize={text.fontSize}
       >
-        {text}
+        {text.text}
       </text>
     )
   }
@@ -38,20 +40,25 @@ export function AnnotationView({ s, a, unit }: { s: Shape; a: Annotation; unit: 
       y = Math.sin(start),
       ex = Math.cos(end),
       ey = Math.sin(end)
-    if (a.type === 'right_angle')
+    const rayLength = Math.min(Math.hypot(u.x - c.x, u.y - c.y), Math.hypot(w.x - c.x, w.y - c.y)) * unit
+    if (a.type === 'right_angle') {
+      const side = Math.min(14, rayLength * 0.8)
       return (
         <path
-          d={`M${9 * x},${9 * y} l${9 * ex},${9 * ey} l${-9 * x},${-9 * y}`}
+          d={`M${side * x},${side * y} l${side * ex},${side * ey} l${-side * x},${-side * y}`}
           transform={`translate(${c.x} ${c.y}) scale(${size})`}
           fill="none"
           stroke="currentColor"
         />
       )
+    }
+    const count = Number(a.value)
+    const markScale = Math.min(1, rayLength / (16 + 5 * (count - 1) + 2))
     const sweep = x * ey - y * ex > 0 ? 1 : 0
     return (
       <g transform={`translate(${c.x} ${c.y}) scale(${size})`} fill="none" stroke="currentColor">
-        {Array.from({ length: Number(a.value) }, (_, j) => {
-          const r = 9 + 3 * j
+        {Array.from({ length: count }, (_, j) => {
+          const r = (16 + 5 * j) * markScale
           return <path key={j} d={`M${r * x},${r * y} A${r},${r} 0 0 ${sweep} ${r * ex},${r * ey}`} />
         })}
       </g>

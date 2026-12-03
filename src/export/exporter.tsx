@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ShapeView } from '../rendering/svg/ShapeView'
 import { AnnotationView } from '../rendering/svg/AnnotationView'
+import { layoutAnnotationText } from '../rendering/svg/annotationText'
 import type { Project } from '../types/project'
 import { pixelsPerUnit } from '../rendering/viewport/viewport'
 
@@ -35,6 +36,7 @@ export function exportSvg(p: Project): string {
   const scale = (unit * 100) / pixelsPerUnit(100)
   const x = width / 2 - ((right + left) * unit) / 2,
     y = height / 2 + ((top + bottom) * unit) / 2
+  const text = layoutAnnotationText(p.elements, { scale, origin: { x, y } }, PNG_SIZE)
   return renderToStaticMarkup(
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +51,7 @@ export function exportSvg(p: Project): string {
           <g key={s.id}>
             <ShapeView shape={s} scale={scale} />
             {s.annotations.map((a) => (
-              <AnnotationView key={a.id} s={s} a={a} unit={unit} />
+              <AnnotationView key={a.id} s={s} a={a} unit={unit} text={text.get(a.id)} />
             ))}
           </g>
         ))}

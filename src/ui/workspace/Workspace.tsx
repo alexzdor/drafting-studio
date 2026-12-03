@@ -80,6 +80,7 @@ export function Workspace({
         className="drawing-canvas"
         aria-label="Рабочая область"
         viewport={viewport}
+        size={size}
         elements={previewShape ? elements.map(shape => shape.id === previewShape.id ? previewShape : shape) : elements}
         grid={settings.gridEnabled ? { step: settings.snapping.gridStep, ...size } : undefined}
         overlay={renderOverlay?.(viewport)}
