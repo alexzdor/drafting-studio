@@ -1,0 +1,22 @@
+{
+  "projectId": "project-10000000-0000-4000-8000-000000000001",
+  "projectName": "Контрольный чертёж",
+  "version": 999,
+  "createdAt": "2026-12-03T08:00:00Z",
+  "updatedAt": "2026-12-03T08:00:00Z",
+  "elements": [],
+  "groups": [],
+  "settings": {
+    "scale": 100,
+    "gridEnabled": true,
+    "snapping": {
+      "enabled": false,
+      "gridStep": 10,
+      "snapToGrid": true,
+      "snapToVertices": true,
+      "snapToEdges": false,
+      "snapToMidpoints": false,
+      "snapDistance": 4
+    }
+  }
+}

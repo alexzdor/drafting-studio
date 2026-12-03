@@ -10,7 +10,7 @@ describe('editor state', () => {
     expect(first.projectId).toMatch(/^project-[\da-f-]{36}$/)
     expect(first.projectId).not.toBe(second.projectId)
     expect(first.createdAt).toBe(first.updatedAt)
-    expect(first.version).toBe(1)
+    expect(first.version).toBe(2)
     expect(first.elements).toEqual([])
     expect(first.groups).toEqual([])
     expect(first.settings.snapping.snapToMidpoints).toBe(false)
@@ -26,7 +26,7 @@ describe('editor state', () => {
     const first = createEditorState(createEmptyProject())
     const active = { ...first, dirty: true, history: [first.project], historyIndex: 0 }
     const next = createEmptyProject('Контрольный чертёж')
-    expect(editorReducer(active, { type: 'REPLACE_PROJECT', project: next })).toEqual(createEditorState(next))
+    expect(editorReducer(active, { type: 'REPLACE_PROJECT', project: next })).toEqual({ ...createEditorState(next), sessionKey: 1 })
   })
 
   it('changes view scale without editing figure coordinates or changing the history', () => {

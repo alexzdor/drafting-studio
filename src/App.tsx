@@ -1,3 +1,4 @@
+import { FileMenu } from './ui/files/FileMenu'
 import { useState } from 'react'
 import { EditorProvider } from './state/EditorContext'
 import { createEmptyProject } from './state/editorReducer'
@@ -12,8 +13,9 @@ function EditorShell() {
       <header>
         <h1>Чертёжная Мастерская</h1>
         <p>{state.project.projectName}</p>
+        <FileMenu/>
       </header>
-      <ShapeEditor key={state.project.projectId} />
+      <ShapeEditor key={state.sessionKey} />
     </main>
   )
 }

@@ -7,4 +7,4 @@ export const AUTOSAVE_INTERVAL_MS = 60_000
 export const PARAMETER_DECIMALS = 2
 export const DEFAULT_GRID_STEP = 10
 export const DEFAULT_SNAP_DISTANCE = 8
-export const PROJECT_VERSION = 1
+export const PROJECT_VERSION = 2

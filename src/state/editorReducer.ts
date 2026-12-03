@@ -44,6 +44,8 @@ export function createEditorState(project: Project): EditorState {
     history: [],
     historyIndex: -1,
     future: [],
+    sessionKey: 0,
+    savedProject: project,
     dialog: null,
     dirty: false,
   }
@@ -52,7 +54,9 @@ export function createEditorState(project: Project): EditorState {
 export function editorReducer(state: EditorState, action: EditorAction): EditorState {
   switch (action.type) {
     case 'REPLACE_PROJECT':
-      return createEditorState(action.project)
+      return { ...createEditorState(action.project), sessionKey: state.sessionKey + 1 }
+    case 'SAVED':
+      return { ...state, project: action.project, savedProject: action.project, dirty: false }
     case 'SET_TOOL':
       return { ...state, tool: action.tool }
     case 'SET_SELECTION':
@@ -79,7 +83,7 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
       const project = stack[stack.length - 1]
       const history = undo ? state.history.slice(0,-1) : [...state.history,state.project]
       const future = undo ? [...state.future,state.project] : state.future.slice(0,-1)
-      return { ...state, project, history, historyIndex: history.length-1, future, dirty: true,
+      return { ...state, project, history, historyIndex: history.length-1, future, dirty: hasChanges(project,state.savedProject),
         selection: { elementIds: [], groupIds: [] }, tool: 'select' }
     }
     case 'SET_SCALE': {
@@ -96,4 +100,10 @@ function commit(state: EditorState, project: Project, ids = state.selection.elem
   return { ...state, project, history, historyIndex: history.length-1, future: [], dirty: true,
     selection: { elementIds: ids.filter(id => project.elements.some(s => s.id === id)),
       groupIds: project.groups.filter(g => g.elementIds.every(id => ids.includes(id))).map(g => g.id) } }
+}
+
+function hasChanges(p: Project, saved: Project) {
+  const content = (project: Project) => [project.projectName, project.elements, project.groups,
+    project.settings.gridEnabled, project.settings.snapping]
+  return JSON.stringify(content(p)) !== JSON.stringify(content(saved))
 }

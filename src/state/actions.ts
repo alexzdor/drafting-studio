@@ -11,3 +11,4 @@ export type EditorAction =
   | { type: 'ADD_SHAPE' | 'UPDATE_SHAPE'; shape: Shape; updatedAt: string }
   | { type: 'COMMIT'; project: Project; ids?: string[] }
   | { type: 'UNDO' | 'REDO' }
+  | { type: 'SAVED'; project: Project }
