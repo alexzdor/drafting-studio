@@ -26,6 +26,9 @@ export function DrawingSvg({
         {elements.map((element) => (
           <g key={element.id} data-element-id={element.id} color={selectedIds.includes(element.id) ? "#245cd0" : undefined}>
             <ShapeView shape={element} scale={viewport.scale} />
+            {element.type !== 'point' && element.vertices.map((vertex, index) => (
+              <circle key={index} cx={vertex.x} cy={vertex.y} r={3 / factor} fill="currentColor" />
+            ))}
             {element.annotations.map(a => <AnnotationView key={a.id} s={element} a={a} unit={factor}/>)}
           </g>
         ))}

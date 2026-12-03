@@ -65,7 +65,7 @@ test('cancels draft geometry and rejects an invalid radius without modifying the
   await radius.fill('-5')
   await page.getByRole('button', { name: 'Применить' }).click()
   await expect(page.getByRole('alert')).toContainText('допустимые числовые')
-  await expect(shapes.locator('circle')).toHaveAttribute('r', '20')
+  await expect(shapes.locator('circle[fill=none]')).toHaveAttribute('r', '20')
   await page.getByRole('button', { name: 'Сбросить' }).click()
   await expect(radius).toHaveValue('20')
 })
