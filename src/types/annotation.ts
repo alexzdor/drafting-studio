@@ -15,6 +15,8 @@ export type Annotation = {
     type: Type
     value: AnnotationValueByType[Type]
     targetId: string
+    anchor?: 'vertex' | 'side' | 'angle'
+    index?: number
     fontScale?: number
   }
 }[AnnotationType]

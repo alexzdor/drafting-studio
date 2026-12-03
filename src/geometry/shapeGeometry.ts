@@ -1,3 +1,4 @@
+import { normalizeAnnotation } from '../annotations/annotations'
 import type { Point, Shape, ShapeType } from '../types/geometry'
 
 const EPSILON = 1e-8
@@ -100,5 +101,7 @@ export function buildShape(
 export function rebuildShape(shape: Shape, vertices: Point[], radius?: number) {
   const rebuilt = buildShape(shape.type, vertices, shape.id, shape.annotations,
     shape.type === 'circle' ? radius ?? shape.properties.radius : undefined)
-  return rebuilt && shape.snapping ? { ...rebuilt, snapping: shape.snapping } : rebuilt
+  if (!rebuilt) return null
+  rebuilt.annotations = shape.annotations.flatMap(a => normalizeAnnotation(rebuilt,a) ?? [])
+  return shape.snapping ? { ...rebuilt, snapping: shape.snapping } : rebuilt
 }

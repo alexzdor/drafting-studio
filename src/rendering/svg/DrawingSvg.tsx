@@ -1,3 +1,4 @@
+import { AnnotationView } from './AnnotationView'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import type { Shape } from '../../types/geometry'
 import { pixelsPerUnit, type Viewport } from '../viewport/viewport'
@@ -25,6 +26,7 @@ export function DrawingSvg({
         {elements.map((element) => (
           <g key={element.id} data-element-id={element.id} color={selectedIds.includes(element.id) ? "#245cd0" : undefined}>
             <ShapeView shape={element} scale={viewport.scale} />
+            {element.annotations.map(a => <AnnotationView key={a.id} s={element} a={a} unit={factor}/>)}
           </g>
         ))}
       </g>

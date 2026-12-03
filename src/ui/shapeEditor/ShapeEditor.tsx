@@ -1,3 +1,4 @@
+import { MarksPanel } from './MarksPanel'
 import { ShapeView } from '../../rendering/svg/ShapeView'
 import { pixelsPerUnit } from '../../rendering/viewport/viewport'
 import { Commands } from '../editing/Commands'
@@ -247,6 +248,7 @@ export function ShapeEditor() {
 
       <aside className="editor-panel">
         <h2>Свойства</h2>
+        {selected && !draft && state.selection.elementIds.length===1 && <MarksPanel key={selected.id} shape={selected} apply={s => save(s, 'UPDATE_SHAPE')}/>}
         {selected && !draft && state.selection.elementIds.length === 1
           ? <ShapePropertiesPanel key={JSON.stringify(selected)} shape={selected} preview={preview}
               onApply={shape => save(shape, 'UPDATE_SHAPE')} />
