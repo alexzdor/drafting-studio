@@ -1,74 +1,27 @@
-# Drafting Studio
+# Чертёжная Мастерская (CHM)
 
-Drafting Studio is an interactive application for creating and visualizing geometry problems.
+Локальный редактор геометрических чертежей на React, TypeScript и SVG. Данные хранятся в файлах пользователя и в браузере.
 
-The main idea is to provide a simple set of drawing tools that allows users to build geometric diagrams from basic elements such as triangles, lines, circles, points, and other shapes.
+## Запуск
 
-## Features
+Для разработки используйте Node.js 22.12+ ветки 22 или Node.js 24 и npm. В корне приложения выполните `npm ci`, затем `npm run dev` и откройте адрес Vite. В PowerShell можно использовать `npm.cmd`.
 
-* Create geometric figures using basic drawing elements
-* Combine multiple elements to build geometry diagrams
-* Add constructions such as medians, heights, and other lines
-* Edit and move objects on the canvas
-* Build diagrams for geometry problems in an intuitive way
+Для готовой сборки выполните `npm run build` и `node scripts/serve.mjs`. Адрес локального просмотра — http://127.0.0.1:4173. В комплекте для команды каталог dist уже собран. Для Nginx скопируйте содержимое dist в /usr/share/nginx/html и используйте deploy/nginx.conf как конфигурацию виртуального хоста. Хранилище браузера привязано к адресу и порту.
 
-### Example
+## Работа
 
-A user can start with a triangle and add a median to one of its vertices. The result can then be used as a diagram for a geometry problem.
+Выберите фигуру и укажите точки на поле. Для многоугольника нажмите «Завершить». Esc отменяет построение. Нажмите на контур фигуры, чтобы открыть свойства и обозначения. Вершины перемещаются мышью. Числовые изменения вступают в силу после «Применить».
 
-## Project Structure
+Ctrl или Shift добавляют фигуру к выбору. Для рамки нажмите «Рамка» и протяните мышь по полю. Повторное нажатие возвращает панорамирование. Для поворота и масштаба задайте общий центр в «Преобразование». Копирование сохраняет выделение в буфере редактора. После команды «Вставить» укажите место щелчком и подтвердите вставку.
 
-The project is currently under development. More information about the architecture and available tools will be added as the project grows.
+В «Привязка и сетка» параметры применяются к выбранной фигуре. При пустом выделении меняются общие настройки. В «Обозначения» укажите вершину, сторону или угол. Для изменения существующей подписи выберите «Изменить подпись», введите текст и нажмите «Записать подпись».
 
-## Development
+«Сохранить» создаёт файл .chm.json и карточку в «Мои чертежи». Версия записи 2. Загрузчик поддерживает также модель starter версии 1. После изменения документа каждые 60 секунд проверяется необходимость создания аварийной копии. Экспорт PNG имеет размер 1920 × 1080. SVG сохраняет векторные линии и текст.
 
-Clone the repository:
+## Проверки
 
-```bash
-git clone <repository-url>
-cd drafting-studio
-```
+- `npm test` выполняет модульные и интеграционные проверки Vitest.
+- `npx playwright install chromium`, затем `npm run build` и `npm run test:e2e` запускают браузерные сценарии Chromium. Тестовый сервер использует порт 4173, остановите локальный просмотр перед запуском. Для уже установленного совместимого Chromium можно задать CHM_CHROMIUM_PATH.
+- Примеры для ручного прогона находятся в tests/fixtures. Открывайте их кнопкой «Открыть JSON».
 
-Create a separate branch for your changes:
-
-```bash
-git checkout -b feature/your-feature
-```
-
-After making changes:
-
-```bash
-git add .
-git commit -m "Describe your changes"
-git push -u origin feature/your-feature
-```
-
-Then create a Pull Request to merge your changes into `main`.
-
-
-
-## Каркас CHM
-
-Запуск из корня проекта с Node.js 22.12+ (ветка 22.x) или 24.x:
-
-```bash
-npm ci
-npm run dev
-```
-
-Сборка и проверки:
-
-```bash
-npm run build
-npm test
-npx playwright install chromium
-npm run test:e2e
-```
-
-Сквозные тесты запускают предварительный просмотр уже собранного `dist/`.
-
-В каркасе реализованы начальная модель проекта, SVG-основа, сетка, масштабирование и панорамирование. Для подключения инструментов `Workspace` передаёт фазы событий указателя и декартовы координаты через `onWorkspacePointer`. Режимы построения и выделения рамкой задают `panEnabled={false}`. Служебные слои выводятся через `renderOverlay(viewport)` в экранных координатах. При смене проекта контейнер редактора должен монтировать `Workspace` с ключом `projectId`, чтобы сбросить панорамирование.
-
-`src/types/` и `src/config/` содержат контракты для следующих модулей. В новой разметке Y направлена вверх; `viewport.ts` переводит между моделью и локальными координатами SVG. Для Local Storage используется `STORAGE_KEYS`, а поля сессии из `EditorState` хранятся отдельно от сериализуемого `Project`.
-
-Ветка каркаса содержит проверки запуска и рабочей области. Фабрика фигур, команды редактирования, история, сохранение и экспорт подключаются отдельными PR согласно плану реализации.
+После сборки дополнительная проверка поставки запускается командой `python -m pytest -q tests/release` (Python 3 с pytest). Она поднимает локальный сервер, читает HTML, CSS, JS и проверяет наборы на 99, 100 и 101 фигуру.
