@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { DrawingSvg } from '../../rendering/svg/DrawingSvg'
 import { useViewport } from '../../rendering/viewport/useViewport'
-import { screenToWorld, type Viewport } from '../../rendering/viewport/viewport'
+import { worldToScreen, screenToWorld, type Viewport } from '../../rendering/viewport/viewport'
 import { useEditor } from '../../state/useEditor'
 import type { Point, Shape } from '../../types/geometry'
 import { ZoomControl } from '../zoom/ZoomControl'
@@ -10,11 +10,12 @@ import { fitDrawing, stepScale } from '../zoom/zoomMath'
 type WorkspacePointer = (type: 'down' | 'move' | 'up' | 'cancel', point: Point, event: PointerEvent<SVGSVGElement>) => void
 
 export function Workspace({
-  panEnabled = true,
+  panEnabled = true, onBounds,
   onWorkspacePointer,
   renderOverlay,
   previewShape,
 }: {
+  onBounds?: (fn: (p:Point) => boolean) => void
   panEnabled?: boolean
   onWorkspacePointer?: WorkspacePointer
   previewShape?: Shape
@@ -59,6 +60,11 @@ export function Workspace({
     return () => svg.removeEventListener('wheel', onWheel)
   }, [settings.scale, zoomTo])
 
+  onBounds?.(p => {
+    const v = worldToScreen(p,viewport)
+    return v.x >= 0 && v.y >= 0 && v.x <= size.width && v.y <= size.height
+  })
+
   function forward(type: Parameters<WorkspacePointer>[0], event: PointerEvent<SVGSVGElement>) {
     if (!onWorkspacePointer) return
     const rect = event.currentTarget.getBoundingClientRect()
@@ -69,6 +75,7 @@ export function Workspace({
   return (
     <section className="workspace" aria-label="Редактор чертежа">
       <DrawingSvg
+        selectedIds={state.selection.elementIds}
         ref={svgRef}
         className="drawing-canvas"
         aria-label="Рабочая область"
@@ -78,7 +85,7 @@ export function Workspace({
         overlay={renderOverlay?.(viewport)}
         onPointerDown={(event) => {
           if (drag.current) return
-          if (panEnabled && event.button === 0 && event.target === event.currentTarget) {
+          if (panEnabled && !event.shiftKey && event.button === 0 && event.target === event.currentTarget) {
             drag.current = { pointerId: event.pointerId, lastClient: { x: event.clientX, y: event.clientY } }
             event.currentTarget.setPointerCapture(event.pointerId)
           }

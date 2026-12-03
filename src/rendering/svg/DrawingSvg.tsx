@@ -8,12 +8,13 @@ export function DrawingSvg({
   viewport,
   elements,
   grid,
-  overlay,
+  overlay, selectedIds = [],
   ...svgProps
 }: ComponentPropsWithRef<'svg'> & {
   viewport: Viewport
   elements: Shape[]
   grid?: { step: number; width: number; height: number }
+  selectedIds?: string[]
   overlay?: ReactNode
 }) {
   const factor = pixelsPerUnit(viewport.scale)
@@ -22,7 +23,7 @@ export function DrawingSvg({
       {grid && <GridLayer {...grid} viewport={viewport} />}
       <g transform={`translate(${viewport.origin.x} ${viewport.origin.y}) scale(${factor} ${-factor})`}>
         {elements.map((element) => (
-          <g key={element.id} data-element-id={element.id}>
+          <g key={element.id} data-element-id={element.id} color={selectedIds.includes(element.id) ? "#245cd0" : undefined}>
             <ShapeView shape={element} scale={viewport.scale} />
           </g>
         ))}

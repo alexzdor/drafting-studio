@@ -18,6 +18,9 @@ test('builds an editable segment and preserves its geometry when zooming and pan
   await properties.getByRole('button', { name: 'Применить' }).click()
   await expect(properties.getByText('Длина: 60.00')).toBeVisible()
 
+  // This scenario measures a free drag. Snapping is covered separately.
+  await page.getByText('Привязка и сетка', { exact: true }).click()
+  await page.getByLabel('Включить привязку').uncheck()
   const handle = canvas.locator('[data-vertex-index="1"]')
   const position = await handle.boundingBox()
   if (!position) throw new Error('Expected a visible vertex handle')
