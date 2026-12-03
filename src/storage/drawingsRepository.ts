@@ -42,7 +42,7 @@ export function metadata(p: Project, isAutosaved: boolean): DrawingListItem {
   }
 }
 export function openDrawing(db: Storage, id: string) {
-  const body = db.getItem(bodyKey(id))
+  const body = db.getItem('chm.recovery.' + id) ?? db.getItem(bodyKey(id))
   if (body) return parseProject(body)
   const auto = db.getItem(K.autosave)
   if (auto) {
@@ -56,6 +56,7 @@ export function saveDrawing(db: Storage, p: Project) {
   const items = listDrawings(db).filter((v) => v.projectId !== p.projectId)
   const changes: Record<string, string | null> = {
     [bodyKey(p.projectId)]: body,
+    ['chm.recovery.' + p.projectId]: null,
     [K.drawings]: JSON.stringify([...items, metadata(p, false)]),
   }
   if (isAuto(db, p.projectId)) {
@@ -83,7 +84,15 @@ export function renameDrawing(db: Storage, id: string, name: string) {
       items.map((v) => (v.projectId === id ? metadata(p, v.isAutosaved) : v)),
     ),
   }
-  if (db.getItem(bodyKey(id))) changes[bodyKey(id)] = serializeProject(p)
+  for (const key of [bodyKey(id), 'chm.recovery.' + id]) {
+    const raw = db.getItem(key)
+    if (raw)
+      changes[key] = serializeProject({
+        ...parseProject(raw),
+        projectName: p.projectName,
+        updatedAt: p.updatedAt,
+      })
+  }
   if (isAuto(db, id)) {
     const a = parseProject(db.getItem(K.autosave)!)
     changes[K.autosave] = serializeProject({ ...a, projectName: p.projectName, updatedAt: p.updatedAt })
@@ -94,6 +103,7 @@ export function renameDrawing(db: Storage, id: string, name: string) {
 export function deleteDrawing(db: Storage, id: string) {
   const changes: Record<string, string | null> = {
     [bodyKey(id)]: null,
+    ['chm.recovery.' + id]: null,
     [K.drawings]: JSON.stringify(listDrawings(db).filter((v) => v.projectId !== id)),
   }
   if (isAuto(db, id)) {

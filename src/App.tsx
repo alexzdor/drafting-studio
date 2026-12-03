@@ -1,3 +1,4 @@
+import { RecoveryExport } from './ui/files/RecoveryExport'
 import { FileMenu } from './ui/files/FileMenu'
 import { useState } from 'react'
 import { EditorProvider } from './state/EditorContext'
@@ -13,7 +14,7 @@ function EditorShell() {
       <header>
         <h1>Чертёжная Мастерская</h1>
         <p>{state.project.projectName}</p>
-        <FileMenu/>
+        <div className="document-actions"><FileMenu/><RecoveryExport/></div>
       </header>
       <ShapeEditor key={state.sessionKey} />
     </main>
