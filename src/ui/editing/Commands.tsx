@@ -154,12 +154,18 @@ export function Commands({
             const data = new FormData(event.currentTarget)
             const n = (key: string) => Number(data.get(key))
             action(() => {
+              const x = data.get('px')
+              const y = data.get('py')
+              if ((x === '') !== (y === '')) throw Error('Укажите обе координаты центра.')
+              const factor = String(data.get('factor') ?? '').trim().replace(',', '.')
+              if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(factor))
+                throw Error('Введите положительный коэффициент масштабирования.')
               const values = transformShapes(selected, {
                 dx: n('dx'),
                 dy: n('dy'),
                 degrees: n('angle'),
-                factor: n('factor'),
-                pivot: { x: n('px'), y: n('py') },
+                factor: Number(factor),
+                pivot: x === '' ? undefined : { x: n('px'), y: n('py') },
               })
               commit({
                 ...project,
@@ -179,11 +185,13 @@ export function Commands({
             <label key={name}>
               {label}
               <input
-                required
-                type="number"
-                step="any"
+                required={name !== 'px' && name !== 'py'}
+                type={name === 'factor' ? 'text' : 'number'}
+                inputMode="decimal"
+                step={name === 'factor' ? undefined : 'any'}
                 name={name}
-                defaultValue={name === 'factor' ? 1 : 0}
+                placeholder={name === 'px' || name === 'py' ? 'Авто' : undefined}
+                defaultValue={name === 'factor' ? 1 : name === 'px' || name === 'py' ? '' : 0}
               />
             </label>
           ))}

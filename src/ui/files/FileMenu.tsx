@@ -14,12 +14,14 @@ import { isAuto, writeKeys } from '../../storage/drawingsRepository'
 import { download } from '../../storage/download'
 import type { DrawingListItem, Project } from '../../types/project'
 
+const LOAD_NOTICE_MS = 3000
+
 export function FileMenu() {
   const { state, dispatch } = useEditor(),
     p = state.project
   const [dialog, setDialog] = useState<'save' | 'list' | 'confirm' | null>(null)
   const [name, setName] = useState(''),
-    [notice, setNotice] = useState(''),
+    [notice, setNotice] = useState<{ text: string; expires?: boolean }>(),
     [error, setError] = useState('')
   const [items, setItems] = useState<DrawingListItem[]>([])
   const [rename, setRename] = useState(''),
@@ -30,6 +32,11 @@ export function FileMenu() {
   useEffect(() => {
     if (dialog && !modal.current?.open) modal.current?.showModal()
   }, [dialog])
+  useEffect(() => {
+    if (!notice?.expires) return
+    const timeout = window.setTimeout(() => setNotice(undefined), LOAD_NOTICE_MS)
+    return () => window.clearTimeout(timeout)
+  }, [notice])
   useEffect(() => {
     if (!state.dirty) return
     const warn = (e: BeforeUnloadEvent) => {
@@ -51,7 +58,7 @@ export function FileMenu() {
     pending.current = work
     setDialog('confirm')
   }
-  function replace(next: Project) {
+  function replace(next: Project, loaded = true) {
     const perform = () => {
       if (isAuto(localStorage, p.projectId))
         writeKeys(localStorage, {
@@ -60,7 +67,7 @@ export function FileMenu() {
         })
       dispatch({ type: 'REPLACE_PROJECT', project: next })
       setDialog(null)
-      setNotice('Чертёж открыт.')
+      setNotice(loaded ? { text: 'Чертёж открыт.', expires: true } : undefined)
     }
     if (state.dirty) confirm(perform)
     else perform()
@@ -81,7 +88,7 @@ export function FileMenu() {
   }
   return (
     <div className="file-menu">
-      <button onClick={() => attempt(() => replace(createEmptyProject()))}>Новый</button>
+      <button onClick={() => attempt(() => replace(createEmptyProject(), false))}>Новый</button>
       <button
         onClick={() => {
           setName(p.projectName)
@@ -115,7 +122,7 @@ export function FileMenu() {
         }}
       />
       <button onClick={() => attempt(showList)}>Мои чертежи</button>
-      {notice && <small role="status">{notice}</small>}
+      {notice && <small role="status">{notice.text}</small>}
       {error && !dialog && <span role="alert">{error}</span>}
       {dialog && (
         <dialog ref={modal} onCancel={() => setDialog(null)}>
@@ -144,7 +151,7 @@ export function FileMenu() {
                   )
                   dispatch({ type: 'SAVED', project: next })
                   setDialog(null)
-                  setNotice('Чертёж сохранён.')
+                  setNotice({ text: 'Чертёж сохранён.' })
                 })
               }}
             >

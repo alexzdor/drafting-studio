@@ -3,18 +3,38 @@ import { rebuildShape } from '../geometry/shapeGeometry'
 import type { Group, Point, Shape } from '../types/geometry'
 import type { Project } from '../types/project'
 
-export type Transform = { dx: number; dy: number; degrees: number; factor: number; pivot: Point }
+export type Transform = { dx: number; dy: number; degrees: number; factor: number; pivot?: Point }
+
+function selectionCenter(shapes: Shape[]): Point {
+  let left = Infinity
+  let right = -Infinity
+  let bottom = Infinity
+  let top = -Infinity
+  for (const shape of shapes) {
+    const radius = shape.type === 'circle' ? shape.properties.radius : 0
+    for (const point of shape.vertices) {
+      left = Math.min(left, point.x - radius)
+      right = Math.max(right, point.x + radius)
+      bottom = Math.min(bottom, point.y - radius)
+      top = Math.max(top, point.y + radius)
+    }
+  }
+  return { x: left / 2 + right / 2, y: bottom / 2 + top / 2 }
+}
+
 export function transformShapes(shapes: Shape[], t: Transform): Shape[] {
-  if (![t.dx, t.dy, t.degrees, t.factor, t.pivot.x, t.pivot.y].every(Number.isFinite) || t.factor <= 0)
+  if (!shapes.length) return []
+  const pivot = t.pivot ?? selectionCenter(shapes)
+  if (![t.dx, t.dy, t.degrees, t.factor, pivot.x, pivot.y].every(Number.isFinite) || t.factor <= 0)
     throw Error('Введите конечные числа и положительный масштаб.')
   const rad = (t.degrees * Math.PI) / 180
   return shapes.map((shape) => {
     const vertices = shape.vertices.map((p) => {
-      const x = (p.x - t.pivot.x) * t.factor,
-        y = (p.y - t.pivot.y) * t.factor
+      const x = (p.x - pivot.x) * t.factor,
+        y = (p.y - pivot.y) * t.factor
       return {
-        x: t.pivot.x + t.dx + x * Math.cos(rad) - y * Math.sin(rad),
-        y: t.pivot.y + t.dy + x * Math.sin(rad) + y * Math.cos(rad),
+        x: pivot.x + t.dx + x * Math.cos(rad) - y * Math.sin(rad),
+        y: pivot.y + t.dy + x * Math.sin(rad) + y * Math.cos(rad),
       }
     })
     const changed = rebuildShape(

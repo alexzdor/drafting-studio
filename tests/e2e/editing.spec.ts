@@ -40,3 +40,29 @@ test('previews copied geometry and commits only after confirmation', async ({ pa
   await page.getByRole('button', { name: 'Подтвердить вставку' }).click()
   await expect(canvas(page).locator('[data-element-id]')).toHaveCount(2)
 })
+
+test('rotates and scales an offset segment around its center by default', async ({ page }) => {
+  await page.goto('/')
+  await segment(page)
+  await page.getByText('Преобразование', { exact: true }).click()
+  const line = canvas(page).locator('[data-element-id] line')
+  const endpoints = () => line.evaluate(el =>
+    ['x1', 'y1', 'x2', 'y2'].map(key => Number(el.getAttribute(key))),
+  )
+  const [x1, y1, x2, y2] = await endpoints()
+  const centerX = (x1 + x2) / 2
+  const centerY = (y1 + y2) / 2
+  const half = (x2 - x1) / 2
+  const submit = page.getByRole('button', { name: 'Преобразовать' })
+  await page.getByLabel('Поворот, °').fill('90')
+  const factor = page.getByLabel('Коэффициент')
+  await factor.fill('0')
+  await submit.click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  expect(await endpoints()).toEqual([x1, y1, x2, y2])
+  await factor.fill('0,5')
+  await submit.click()
+  await expect.poll(async () => (await endpoints()).map(value => Math.round(value * 1000))).toEqual(
+    [centerX, centerY - half / 2, centerX, centerY + half / 2].map(value => Math.round(value * 1000)),
+  )
+})
