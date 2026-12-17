@@ -37,7 +37,7 @@ export interface EditorState {
   historyIndex: number
   future: Project[]
   sessionKey: number
-  savedProject: Project
+  savedProject: Project | null
   dialog: DialogId
   dirty: boolean
 }

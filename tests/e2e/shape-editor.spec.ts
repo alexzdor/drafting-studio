@@ -13,6 +13,8 @@ test('builds an editable segment and preserves its geometry when zooming and pan
   await expect(properties.getByText('Длина: 40.00')).toBeVisible()
 
   const end = properties.getByRole('group', { name: 'Вершина 2' }).getByLabel('X', { exact: true })
+  // Set a known world coordinate independently of fractional canvas offsets.
+  await properties.getByRole('group', { name: 'Вершина 1' }).getByLabel('X', { exact: true }).fill('40')
   await end.fill('100')
   await expect(properties.getByText('Длина: 40.00')).toBeVisible()
   await properties.getByRole('button', { name: 'Применить' }).click()
@@ -29,7 +31,7 @@ test('builds an editable segment and preserves its geometry when zooming and pan
   await page.mouse.move(position.x + position.width / 2 + 25, position.y + position.height / 2)
   await expect(properties.getByText('Длина: 70.00')).toBeVisible()
   await page.mouse.up()
-  await expect(end).toHaveValue('110')
+  await expect.poll(async () => Number(await end.inputValue())).toBeCloseTo(110, 9)
 
   const geometry = await shapes.locator('line').getAttribute('x2')
   await page.getByRole('button', { name: 'Увеличить масштаб' }).click()
@@ -40,7 +42,7 @@ test('builds an editable segment and preserves its geometry when zooming and pan
   await page.mouse.down()
   await page.mouse.move(box.x + 60, box.y + 50)
   await page.mouse.up()
-  await expect(shapes.locator('line')).toHaveAttribute('x2', '110')
+  await expect(shapes.locator('line')).toHaveAttribute('x2', geometry!)
 })
 
 test('cancels draft geometry and rejects an invalid radius without modifying the circle', async ({ page }) => {

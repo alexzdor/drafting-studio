@@ -68,8 +68,12 @@ test('expires the load notice and restarts its timer for a second load', async (
   const notice = page.getByText('Чертёж открыт.', { exact: true })
   await file.setInputFiles('tests/fixtures/demo.chm.json')
   await expect(notice).toBeVisible()
+  // A second import is asynchronous. Wait for the new model before advancing time.
+  const shapes = page.locator('[data-element-id]')
+  await expect(shapes).not.toHaveCount(99)
   await page.clock.fastForward(2000)
-  await file.setInputFiles('tests/fixtures/demo.chm.json')
+  await file.setInputFiles('tests/fixtures/limit-99.chm.json')
+  await expect(shapes).toHaveCount(99)
   await expect(notice).toBeVisible()
   await page.clock.fastForward(1500)
   await expect(notice).toBeVisible()

@@ -69,7 +69,7 @@ export function RecoveryExport() {
           </p>
           <button
             onClick={() => {
-              dispatch({ type: 'REPLACE_PROJECT', project: backup })
+              dispatch({ type: 'REPLACE_PROJECT', project: backup, recovered: true })
               setBackup(null)
             }}
           >

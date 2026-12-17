@@ -54,7 +54,12 @@ export function createEditorState(project: Project): EditorState {
 export function editorReducer(state: EditorState, action: EditorAction): EditorState {
   switch (action.type) {
     case 'REPLACE_PROJECT':
-      return { ...createEditorState(action.project), sessionKey: state.sessionKey + 1 }
+      return {
+        ...createEditorState(action.project),
+        sessionKey: state.sessionKey + 1,
+        savedProject: action.recovered ? null : action.project,
+        dirty: !!action.recovered,
+      }
     case 'SAVED':
       return { ...state, project: action.project, savedProject: action.project, dirty: false }
     case 'SET_TOOL':
@@ -102,7 +107,8 @@ function commit(state: EditorState, project: Project, ids = state.selection.elem
       groupIds: project.groups.filter(g => g.elementIds.every(id => ids.includes(id))).map(g => g.id) } }
 }
 
-function hasChanges(p: Project, saved: Project) {
+function hasChanges(p: Project, saved: Project | null) {
+  if (!saved) return true
   const content = (project: Project) => [project.projectName, project.elements, project.groups,
     project.settings.gridEnabled, project.settings.snapping]
   return JSON.stringify(content(p)) !== JSON.stringify(content(saved))
