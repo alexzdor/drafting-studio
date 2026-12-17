@@ -1,0 +1,1235 @@
+{
+  "projectId": "project-10000000-0000-4000-8000-000000000001",
+  "projectName": "Контрольный чертёж",
+  "version": 2,
+  "createdAt": "2026-12-03T08:00:00Z",
+  "updatedAt": "2026-12-03T08:00:00Z",
+  "elements": [
+    {
+      "id": "p0",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p1",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p2",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p3",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p4",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p5",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p6",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p7",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p8",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p9",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 12
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p10",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p11",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p12",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p13",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p14",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p15",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p16",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p17",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p18",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p19",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 20
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p20",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p21",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p22",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p23",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p24",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p25",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p26",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p27",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p28",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p29",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 28
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p30",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p31",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p32",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p33",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p34",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p35",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p36",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p37",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p38",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p39",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 36
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p40",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p41",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p42",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p43",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p44",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p45",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p46",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p47",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p48",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p49",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 44
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p50",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p51",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p52",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p53",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p54",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p55",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p56",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p57",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p58",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p59",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 52
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p60",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p61",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p62",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p63",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p64",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p65",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p66",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p67",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p68",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p69",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 60
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p70",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p71",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p72",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p73",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p74",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p75",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p76",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p77",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p78",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p79",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 68
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p80",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p81",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p82",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p83",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p84",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p85",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p86",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p87",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p88",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p89",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 76
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p90",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p91",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 20,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p92",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 28,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p93",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 36,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p94",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 44,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p95",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 52,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p96",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 60,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p97",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 68,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p98",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 76,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p99",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    },
+    {
+      "id": "p100",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 12,
+          "y": 92
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    }
+  ],
+  "groups": [],
+  "settings": {
+    "scale": 100,
+    "gridEnabled": true,
+    "snapping": {
+      "enabled": false,
+      "gridStep": 10,
+      "snapToGrid": true,
+      "snapToVertices": true,
+      "snapToEdges": false,
+      "snapToMidpoints": false,
+      "snapDistance": 4
+    }
+  }
+}

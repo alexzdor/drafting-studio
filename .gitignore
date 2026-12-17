@@ -1,0 +1,9 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+coverage/
+.env
+.env.local
+__pycache__/
+.pytest_cache/

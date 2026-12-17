@@ -1,0 +1,71 @@
+{
+  "projectId": "project-10000000-0000-4000-8000-000000000001",
+  "projectName": "Контрольный чертёж",
+  "version": 1,
+  "createdAt": "2026-12-03T08:00:00Z",
+  "updatedAt": "2026-12-03T08:00:00Z",
+  "elements": [
+    {
+      "id": "s1",
+      "type": "segment",
+      "vertices": [
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 30,
+          "y": 10
+        }
+      ],
+      "properties": {
+        "length": 20.0
+      },
+      "annotations": []
+    },
+    {
+      "id": "s2",
+      "type": "segment",
+      "vertices": [
+        {
+          "x": 50,
+          "y": 25
+        },
+        {
+          "x": 55,
+          "y": 25
+        }
+      ],
+      "properties": {
+        "length": 5.0
+      },
+      "annotations": []
+    },
+    {
+      "id": "p99",
+      "type": "point",
+      "vertices": [
+        {
+          "x": 84,
+          "y": 84
+        }
+      ],
+      "properties": {},
+      "annotations": []
+    }
+  ],
+  "groups": [],
+  "settings": {
+    "scale": 100,
+    "gridEnabled": true,
+    "snapping": {
+      "enabled": false,
+      "gridStep": 10,
+      "snapToGrid": true,
+      "snapToVertices": true,
+      "snapToEdges": false,
+      "snapToMidpoints": false,
+      "snapDistance": 4
+    }
+  }
+}
